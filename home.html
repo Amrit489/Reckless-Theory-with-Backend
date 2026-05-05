@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reckless Theory | Home</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <img src="logo2.jpg" alt="Reckless Theory" class="logo">
+    <ul>
+      <li><a href="home.html" class="active">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="#">Customize</a></li>
+      <li><a href="cart.html">Cart</a></li>  
+      <li><a href="login.html" id="navLogin">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-slider">
+      <div class="slide-track">
+        <img src="brown.jpeg" alt="vintage1">
+        <img src="pppp.jpeg" alt="vintage2">
+        <img src="Conceptual Typography Poster.jpeg" alt="vintage3">
+        <img src="Nirmala Sitharaman Design.jpeg" alt="vintage4">
+        <img src="Fy.jpeg" alt="vintage5">
+        <!-- clones for seamless loop -->
+        <img src="brown.jpeg" alt="vintage1-clone">
+        <img src="pppp.jpeg" alt="vintage2-clone">
+        <img src="Conceptual Typography Poster.jpeg" alt="vintage3-clone">
+        <img src="Nirmala Sitharaman Design.jpeg" alt="vintage4-clone">
+        <img src="Fy.jpeg" alt="vintage5-clone">
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <h1>Style that Speaks You.</h1>
+      <p>Redefine your fit, your style, your way — only at Reckless Theory.</p>
+      <a href="products.html" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Featured Collections -->
+  <section class="collections">
+    <h2>Featured Collections</h2>
+    <div class="collection-grid">
+
+      <div class="collection-card">
+        <a href="men.html">
+          <img src="men.jpeg" alt="Men" class="main-img">
+          <img src="Ootd for BOYS.jpeg" alt="Men Hover" class="hover-img">
+          <h3>Men</h3>
+        </a>
+      </div>
+
+      <div class="collection-card">
+        <a href="women.html">
+          <img src="women.jpeg" alt="Women" class="main-img">
+          <img src="_.jpeg" alt="Women Hover" class="hover-img">
+          <h3>Women</h3>
+        </a>
+      </div>
+
+      <div class="collection-card">
+        <a href="accessories.html">
+          <img src="jwll.jpeg" alt="Accessories" class="main-img">
+          <img src="Ring.jpeg" alt="Accessories Hover" class="hover-img">
+          <h3>Accessories</h3>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Chatbot -->
+  <div class="chatbot-icon" id="chatbot-icon">
+    <img src="Gemini_Generated_Image_u2rbyuu2rbyuu2rb.png" alt="Chatbot Icon">
+  </div>
+
+  <div class="chatbox hidden" id="chatbox">
+    <div class="chatbox-header">
+      <h4>Chat with RecklessTailor</h4>
+      <span id="closeChat">✖</span>
+    </div>
+    <div class="chatbox-body" id="chat-messages">
+      <p class="bot-message">👋 Hey, I’m RecklessTailor! What design do you wanna stitch?</p>
+    </div>
+    <input type="text" id="chat-input" placeholder="Type your message...">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Reckless Theory | Designed recklessly by team of The Tape Theory</p>
+  </footer>
+
+ 
+
+  <script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const navLogin = document.getElementById('navLogin');
+    const loggedInUser = localStorage.getItem('recklessUserName');
+
+    if (loggedInUser && navLogin) {
+        navLogin.innerText = `Logout (${loggedInUser})`;
+        navLogin.href = "#";
+        navLogin.onclick = () => {
+            localStorage.clear(); // Clears User ID and Name
+            location.reload();
+        };
+    }
+});
+
+    const chatbotIcon = document.getElementById("chatbot-icon");
+    const chatbox = document.getElementById("chatbox");
+    const closeChat = document.getElementById("closeChat");
+
+    chatbotIcon.addEventListener("click", () => {
+      chatbox.classList.toggle("hidden");
+    });
+
+    closeChat.addEventListener("click", () => {
+      chatbox.classList.add("hidden");
+    });
+  </script>
+<script src="search.js"></script>
+
+</body>
+</html>

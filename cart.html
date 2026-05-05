@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reckless Theory | Cart</title>
+  <!-- reuse your main CSS (men.css) -->
+  <link rel="stylesheet" href="men.css">
+  <style>
+    .cart-page {
+      max-width: 1100px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+      min-height: 60vh;
+    }
+
+    .cart-page h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #555;
+    }
+
+    .cart-empty a {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 18px;
+      border-radius: 25px;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cart-items {
+      margin-top: 25px;
+      border-top: 1px solid #ddd;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+
+    .cart-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f4f4f4;
+    }
+
+    .cart-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-info {
+      flex: 1;
+    }
+
+    .cart-info h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .cart-meta {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .cart-price {
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .cart-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 130px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 4px 12px;
+      background: #f9f9f9;
+    }
+
+    .remove-btn {
+      border: none;
+      background: transparent;
+      color: #ff3d3d;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .item-total {
+      font-weight: 700;
+      color: #000;
+    }
+
+    .cart-summary {
+      margin-top: 22px;
+      padding: 20px;
+      background: #f8f8f8;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cart-summary div {
+      font-size: 1.2rem;
+    }
+
+    .cart-summary span {
+      font-weight: 800;
+    }
+
+    .checkout-btn {
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      background: #ff3d3d;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .checkout-btn:hover {
+      transform: scale(1.05);
+      background: #e63535;
+    }
+
+    @media (max-width: 700px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cart-controls {
+        align-items: flex-start;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <img src="logo2.jpg" alt="Reckless Theory" class="logo">
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="men.html">Men</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="cart.html" class="active">Cart</a></li>
+      <li><a href="login.html" id="navLogin">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cart Content -->
+  <main class="cart-page">
+    <h1>Your Cart</h1>
+    <p id="cartCountText" style="color:#666;font-size:0.95rem;"></p>
+
+    <!-- This is where cart.js injects the products -->
+    <div id="cartContainer"></div>
+  </main>
+
+  <footer>
+    <p>© 2026 Reckless Theory | Designed recklessly by team of The Tape Theory</p>
+  </footer>
+
+  <!-- Make sure your server.js is running and cart.js is in the same folder -->
+  <script src="cart.js"></script>
+</body>
+</html>
